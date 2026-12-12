@@ -11,6 +11,7 @@ func _ready() -> void:
 		"B.2: arbitrary line charges": load("res://Worlds/5_electric_charge/5_4_arbitrary_charge_distributions.tscn"),
 		"B.3: gauss's law verification": load("res://Worlds/6_gauss_law/6_1_verifying_gauss_law.tscn"),
 		"B.4: flux calculations on arbitrary surfaces": load("res://Worlds/6_gauss_law/6_2_gauss_law_arbitrary_surfaces.tscn"),
+		"B.5: flux calculations on arbitrary surfaces given tangent vectors": load("res://Worlds/6_gauss_law/6_3_gauss_law_arbitrary_surfaces_analytical_derivatives.tscn"),
 	}
 	var scene_index = scenes.keys().find("A.1: vector field")
 	$SceneSwitcher.init(scenes, scene_index)
