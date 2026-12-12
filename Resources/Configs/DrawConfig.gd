@@ -16,7 +16,7 @@ class_name DrawConfig
 
 # 3. Numerical Input (Vector3, inferred from Raw Index)
 ## Multiplied with Raw Index to get input values for multivariable functions
-@export var ValScale := 10.0 
+@export var ValScale := 1.0 
 
 # Each lattice point has a vector drawn at that position. 
 # Each vector's scale depends on its magnitude.

@@ -83,15 +83,18 @@ func create_drawing_list_process(initialize) -> void:
 	loop_through_all_points(initialize, Callable(self, "every_point"))
 	
 	if initialize and drawing_list.size() != 0:
-		var length = calculated_settings["x_values"].size()
+		var length = calculated_settings["x_values"].size()-1
 		var upper_percentile_index = int(length / 100.0 * config.draw.UpperPercentile)
 		var lower_percentile_index = length / 100.0 * config.draw.LowerPercentile
 		calculated_settings["x_values"].sort()
 		calculated_settings["y_values"].sort()
 		calculated_settings["z_values"].sort()
 		calculated_settings["magnitudes"].sort()
+		
 		calculated_settings["max"] = Vector3(calculated_settings["x_values"][upper_percentile_index], calculated_settings["y_values"][upper_percentile_index], calculated_settings["z_values"][upper_percentile_index])
+		
 		calculated_settings["magmax"] = calculated_settings["magnitudes"][upper_percentile_index]
+		
 		calculated_settings["min"] = Vector3(calculated_settings["x_values"][lower_percentile_index], calculated_settings["y_values"][lower_percentile_index], calculated_settings["z_values"][lower_percentile_index])
 	
 # THIS IS WHAT YOU CALL TO REFRESH THE DRAWING LIST

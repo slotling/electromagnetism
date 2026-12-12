@@ -54,16 +54,16 @@ function_name = "R"
 overriding_function_id = 1
 
 [node name="LineEdit" parent="FunctionInput/Control" index="0"]
-text = "3u, 3v, -1"
+text = "sin(v) * cos(u), sin(v) * sin(u), cos(v)"
 
 [node name="ParametricRangeInput" parent="." index="6" instance=ExtResource("3_wpsqp")]
 node_path_with_script_instance = NodePath("../surface")
 
 [node name="LineEdit" parent="ParametricRangeInput/Control/ParameterSubinput" index="0"]
-text = "-1, 1"
+text = "-2*PI, 0"
 
 [node name="LineEdit" parent="ParametricRangeInput/Control/ParameterSubinput2" index="0"]
-text = "-1, 1"
+text = "-PI, 0"
 
 [node name="FunctionInputUpdater" parent="." index="7" instance=ExtResource("4_svag0")]
 visible = false
@@ -87,4 +87,5 @@ offset_bottom = 888.0
 [editable path="ParametricRangeInput/Control/ParameterSubinput"]
 [editable path="ParametricRangeInput/Control/ParameterSubinput2"]
 [editable path="ParametricRangeInput/Control/ParameterSubinput3"]
+[editable path="ParametricRangeInput/Control/ParameterSubinput4"]
 [editable path="FunctionInputUpdater"]
