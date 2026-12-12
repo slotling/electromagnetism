@@ -15,47 +15,13 @@ var FunctionScriptInstances
 
 var string_expressions: PackedStringArray = []
 
+var expressions: Array[Expression]
+
 func evaluate(variables, debug=false):
 	var results = []
-	for string in string_expressions:
-		var expression = Expression.new()
-		var finalstring = string
-		
-		var char_index = 0
-		if finalstring.length() != 1:
-			while char_index < finalstring.length():
-				var substring
-				if char_index == 0:
-					substring = "#" + finalstring.substr(char_index, 2)
-				elif char_index == finalstring.length()-1:
-					substring = finalstring.substr(char_index-1, 2) + "#"
-				else:
-					substring = finalstring.substr(char_index-1, 3)
-				if substring[1] in variable_names:
-					if not (substring[0] in OPERATION_SYMBOLS or substring[0] == "("):
-						finalstring = finalstring.insert(char_index, "*")
-						char_index += 1
-					if not (substring[2] in OPERATION_SYMBOLS or substring[2] == ")"):
-						finalstring = finalstring.insert(char_index+1, "*")
-						char_index += 1
-					
-				char_index += 1
-			
-			if debug:
-				print(finalstring)
-		
-		for i in variable_names.size():
-			finalstring = finalstring.replace(variable_names[i], str(variables[i]))
-		var parse_error = expression.parse(finalstring)
-		
-		if parse_error != Error.OK:
-			return {"error": error_string(parse_error)}
-		
-		var result = expression.execute()
-
-		if result == null:
-			return {"error": "Unable to parse '" + string + "'"}
-		
+	for i in string_expressions.size():
+		var expression = expressions[i]
+		var result = expression.execute(variables)
 		results.push_back(result)
 	
 	if entries == 1:
@@ -100,16 +66,51 @@ func set_inputs() -> bool:
 			error = "Empty entry!"
 	if entries != string_expressions.size():
 		error = "Entry count mismatch! " + str(string_expressions.size()) + " given, " + str(entries) + " required"
-	
-	if error == "":
-		for testCase in [0, 1, 10]:
-			var variables_test = []
-			variables_test.resize(variable_names.size())
-			variables_test.fill(testCase)
-			var evaluation = evaluate(variables_test, false)
 
-			if typeof(evaluation) == TYPE_DICTIONARY and "error" in evaluation:
-				error = evaluation["error"]
+	expressions = []
+	if error == "":
+		for i in string_expressions.size():
+			var expression = Expression.new()
+			var finalstring = string_expressions[i]
+			
+			var char_index = 0
+			if finalstring.length() != 1:
+				while char_index < finalstring.length():
+					var substring
+					if char_index == 0:
+						substring = "#" + finalstring.substr(char_index, 2)
+					elif char_index == finalstring.length()-1:
+						substring = finalstring.substr(char_index-1, 2) + "#"
+					else:
+						substring = finalstring.substr(char_index-1, 3)
+					if substring[1] in variable_names:
+						if not (substring[0] in OPERATION_SYMBOLS or substring[0] == "("):
+							finalstring = finalstring.insert(char_index, "*")
+							char_index += 1
+						if not (substring[2] in OPERATION_SYMBOLS or substring[2] == ")"):
+							finalstring = finalstring.insert(char_index+1, "*")
+							char_index += 1
+						
+					char_index += 1
+			
+			var parse_error = expression.parse(finalstring, variable_names)
+			
+			if parse_error != Error.OK:
+				error = error_string(parse_error)
+				
+			expressions.push_back(expression)
+
+	if error == "":
+		for i in string_expressions.size():
+			var expression = expressions[i]
+			for testCase in [0, 1, 10]:
+				var variables_test = []
+				variables_test.resize(variable_names.size())
+				variables_test.fill(testCase)
+				var result = expression.execute(variables_test)
+
+				if result == null:
+					error = "Unable to parse '" + string_expressions[i] + "' - result is null"
 	
 	$Control/Label3.text = '[color="#ff1212"]' + error
 	return error == ""
