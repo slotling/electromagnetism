@@ -37,6 +37,7 @@ light_indirect_energy = 0.5
 environment = SubResource("Environment_uxfqk")
 
 [node name="SceneSwitcher" parent="." instance=ExtResource("2_uxfqk")]
+visible = false
 
 [node name="CameraPivot" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.70710665, 0.70710665, 0, -0.70710665, 0.70710665, 0, 0, 0)

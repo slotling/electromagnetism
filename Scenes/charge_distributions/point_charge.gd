@@ -22,7 +22,8 @@ func _ready() -> void:
 var tick = 0
 
 func is_updated() -> bool:
-	return $Gizmo.any_pressed()
+	return true
+	#return $Gizmo.any_pressed()
 	
 func has_stopped_updating() -> bool:
 	return $Gizmo.just_released
@@ -31,6 +32,7 @@ func E(x, y, z):
 	var pos = Vector3(x, y, z)
 	var diffpos = pos - get_logical_position()
 	var field = diffpos / (diffpos.length()**3) * charge_magnitude / 4 / PI
+	field = Vector3(field.y, -field.x, 0)
 	return field
 	
 func get_logical_position() -> Vector3:
