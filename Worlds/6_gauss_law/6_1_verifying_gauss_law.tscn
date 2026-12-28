@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=4 uid="uid://irj8j41x80tt"]
+[gd_scene format=4 uid="uid://irj8j41x80tt"]
 
 [ext_resource type="PackedScene" uid="uid://ehfxyysvctxi" path="res://Worlds/4_integrals/4_1_surface_integral.tscn" id="1_4s3j2"]
 [ext_resource type="PackedScene" uid="uid://xpctx2hvs2nv" path="res://Scenes/canvas_layers/information_displays/surface_integrals.tscn" id="2_d6w7k"]
@@ -34,7 +34,7 @@ use_colors = true
 use_custom_data = true
 mesh = SubResource("ArrayMesh_goxmp")
 
-[node name="6_1_verifying_gauss_law" instance=ExtResource("1_4s3j2")]
+[node name="6_1_verifying_gauss_law" unique_id=978498596 instance=ExtResource("1_4s3j2")]
 drawNormals = false
 FieldScript = ExtResource("2_rwhq7")
 
@@ -46,18 +46,18 @@ visible = false
 ParametricSurfaceScript = ExtResource("3_kjw63")
 autoRenderOnReady = true
 
-[node name="SurfaceIntegralCalculationController" type="Node" parent="surface" index="1"]
+[node name="SurfaceIntegralCalculationController" type="Node" parent="surface" index="1" unique_id=816361225]
 script = ExtResource("2_goxmp")
 metadata/_custom_type_script = "uid://be0a2wgu4dwlh"
 
-[node name="SurfaceIntegralCanvasLayer" parent="." index="2" instance=ExtResource("2_d6w7k")]
+[node name="SurfaceIntegralCanvasLayer" parent="." index="2" unique_id=1997155615 instance=ExtResource("2_d6w7k")]
 SurfaceIntegralCalculationControllerNode = NodePath("../surface/SurfaceIntegralCalculationController")
 
-[node name="ElectricFieldFunctionReplacerController" type="Node" parent="." index="3"]
+[node name="ElectricFieldFunctionReplacerController" type="Node" parent="." index="3" unique_id=96384734]
 script = ExtResource("5_etvby")
 recalculate_field_when_dragging = true
 metadata/_custom_type_script = "uid://c5ti84r5a68gu"
 
-[node name="Charges" type="Node3D" parent="." index="4"]
+[node name="Charges" type="Node3D" parent="." index="4" unique_id=1627394643]
 
-[node name="PointCharge" parent="Charges" index="0" instance=ExtResource("6_8r5e5")]
+[node name="PointCharge" parent="Charges" index="0" unique_id=1507765911 instance=ExtResource("6_8r5e5")]

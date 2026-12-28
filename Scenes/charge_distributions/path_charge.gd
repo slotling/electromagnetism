@@ -1,7 +1,9 @@
 extends ChargeDisplay
 
+@export var calculate_magnetic_field = false
+
 func function_updater():
-	print("hi")
+	#print("hi")
 	set_path()
 
 func _ready() -> void:
@@ -34,12 +36,24 @@ func E(x, y, z):
 	while u < ParametricCurveScriptInstance.get_uend():
 		curPos = ParametricCurveScriptInstance.R(u)
 		if curPoint != 0:
-			
 			var u2 = u + uscale
 			
-			
 			var diffpos = pos - (curPos + get_logical_position())
-			field += diffpos / (diffpos.length()**3) * charge_magnitude * (curPos - prevPos).length() * ParametricCurveScriptInstance.P(u)
+			
+			var fieldAdd = null
+			
+			var dL = curPos - prevPos
+			
+			if calculate_magnetic_field:
+				fieldAdd = dL.cross(diffpos)
+			else:
+				fieldAdd = diffpos * dL.length()
+			
+			fieldAdd *= charge_magnitude / 4 / PI
+			fieldAdd *= (diffpos.length()**3)
+			fieldAdd *= ParametricCurveScriptInstance.P(u)
+			
+			field += fieldAdd
 			
 			u = u2
 		

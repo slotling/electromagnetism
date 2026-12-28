@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://n7v2ag26r0ax"]
+
+[ext_resource type="PackedScene" uid="uid://c28a4mkgrj0vs" path="res://Worlds/5_electric_charge/5_4_arbitrary_charge_distributions.tscn" id="1_bsg12"]
+[ext_resource type="Script" uid="uid://ckj7ev16yia8c" path="res://Resources/Configs/DrawConfig.gd" id="2_nfmrd"]
+[ext_resource type="Script" uid="uid://b38abs6n85w0l" path="res://Resources/Configs/WorldConfig.gd" id="3_t7ksv"]
+
+[sub_resource type="Resource" id="Resource_yxck6"]
+script = ExtResource("2_nfmrd")
+LatticeStart = Vector3(-5, -5, 0)
+LatticeEnd = Vector3(5, 5, 0)
+MinSize = 1.0
+metadata/_custom_type_script = "uid://ckj7ev16yia8c"
+
+[sub_resource type="Resource" id="Resource_d2u7i"]
+script = ExtResource("3_t7ksv")
+draw = SubResource("Resource_yxck6")
+metadata/_custom_type_script = "uid://b38abs6n85w0l"
+
+[node name="7_1_magnetic_field_of_current" unique_id=1497543556 instance=ExtResource("1_bsg12")]
+config = SubResource("Resource_d2u7i")
+
+[node name="PathCharge" parent="Charges" index="0" unique_id=153098180]
+calculate_magnetic_field = true
+
+[node name="TestChargeCanvasLayer" parent="." index="3"]
+unit = "T"
+
+[node name="Control" parent="FunctionInput" parent_id_path=PackedInt32Array(733520013) index="0"]
+offset_top = -64.0
+offset_bottom = -24.0
+
+[node name="LineEdit" parent="FunctionInput/Control" index="0"]
+text = "t/3, 2*cos(5*t), 2*sin(5*t)"
+
+[node name="Control" parent="ParametricRangeInput" parent_id_path=PackedInt32Array(1520633233) index="0"]
+offset_top = -120.0
+offset_bottom = -80.0
+
+[node name="LineEdit" parent="ParametricRangeInput/Control/ParameterSubinput3" index="0"]
+text = "0.05"
+
+[node name="LineEdit" parent="ParametricRangeInput/Control/ParameterSubinput4" index="0"]
+text = "0.05"
+
+[node name="Control" parent="FunctionInput2" parent_id_path=PackedInt32Array(645098986) index="0"]
+offset_top = 232.0
+offset_bottom = 272.0
+
+[editable path="Charges/PathCharge"]
+[editable path="TestChargeCanvasLayer"]
+[editable path="FunctionInput"]
+[editable path="ParametricRangeInput"]
+[editable path="ParametricRangeInput/Control/ParameterSubinput"]
+[editable path="ParametricRangeInput/Control/ParameterSubinput2"]
+[editable path="ParametricRangeInput/Control/ParameterSubinput3"]
+[editable path="ParametricRangeInput/Control/ParameterSubinput4"]
+[editable path="FunctionInput2"]
+[editable path="FunctionInputUpdater"]

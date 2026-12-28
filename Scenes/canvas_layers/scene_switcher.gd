@@ -7,7 +7,7 @@ var current_scene = null
 var sectionTitle = {
 	"A": "vector calculus",
 	"B": "electric fields",
-	"C": "vector calculus",
+	"C": "magnetic fields",
 	"D": "vector calculus",
 	"E": "vector calculus"
 }

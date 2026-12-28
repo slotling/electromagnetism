@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=4 uid="uid://c28a4mkgrj0vs"]
+[gd_scene format=4 uid="uid://c28a4mkgrj0vs"]
 
 [ext_resource type="PackedScene" uid="uid://d3qhe3uwfc8mv" path="res://Worlds/5_electric_charge/5_3_test_charge.tscn" id="1_e4lfs"]
 [ext_resource type="PackedScene" uid="uid://comngv0ycq24" path="res://Scenes/charge_distributions/PathCharge.tscn" id="2_3d3eq"]
@@ -58,14 +58,14 @@ material = SubResource("StandardMaterial3D_ujn3t")
 radius = 4.0
 height = 8.0
 
-[node name="5_4_arbitrary_charge_distributions" instance=ExtResource("1_e4lfs")]
+[node name="5_4_arbitrary_charge_distributions" unique_id=1497543556 instance=ExtResource("1_e4lfs")]
 config = SubResource("Resource_gndnu")
 autoRenderOnReady = false
 
 [node name="MM" parent="." index="0"]
 multimesh = SubResource("MultiMesh_ug5ax")
 
-[node name="PathCharge" parent="Charges" index="0" instance=ExtResource("2_3d3eq")]
+[node name="PathCharge" parent="Charges" index="0" unique_id=153098180 instance=ExtResource("2_3d3eq")]
 always_update = true
 
 [node name="MeshInstance3D" parent="Charges/PathCharge" index="0"]
@@ -78,13 +78,13 @@ ParametricCurveScript = ExtResource("6_nru31")
 offset_top = -40.0
 offset_bottom = 64.0
 
-[node name="UpdateFieldCanvasLayer" parent="." index="4" instance=ExtResource("6_gndnu")]
+[node name="UpdateFieldCanvasLayer" parent="." index="4" unique_id=626276618 instance=ExtResource("6_gndnu")]
 ButtonsToBePressed = Array[NodePath]([NodePath("../FunctionInputUpdater/Button")])
 
 [node name="ElectricFieldFunctionReplacerController" parent="." index="5"]
 recalculate_field_only_on_command = true
 
-[node name="FunctionInput" parent="." index="6" instance=ExtResource("7_e0x5d")]
+[node name="FunctionInput" parent="." index="6" unique_id=733520013 instance=ExtResource("7_e0x5d")]
 node_path_with_script_instance = NodePath("../Charges/PathCharge/Path")
 variable_names = Array[String](["t"])
 function_name = "R"
@@ -97,7 +97,7 @@ offset_bottom = -64.0
 [node name="LineEdit" parent="FunctionInput/Control" index="0"]
 text = "t, 0, 0"
 
-[node name="ParametricRangeInput" parent="." index="7" instance=ExtResource("8_nru31")]
+[node name="ParametricRangeInput" parent="." index="7" unique_id=1520633233 instance=ExtResource("8_nru31")]
 node_path_with_script_instance = NodePath("../Charges/PathCharge/Path")
 
 [node name="Control" parent="ParametricRangeInput" index="0"]
@@ -119,13 +119,13 @@ offset_left = 208.0
 offset_right = 248.0
 
 [node name="ParameterSubinput4" parent="ParametricRangeInput/Control" index="3"]
-offset_left = 208.0
-offset_right = 248.0
+offset_left = 440.0
+offset_right = 480.0
 
 [node name="LineEdit" parent="ParametricRangeInput/Control/ParameterSubinput4" index="0"]
 text = "0.1"
 
-[node name="FunctionInput2" parent="." index="8" instance=ExtResource("7_e0x5d")]
+[node name="FunctionInput2" parent="." index="8" unique_id=645098986 instance=ExtResource("7_e0x5d")]
 node_path_with_script_instance = NodePath("../Charges/PathCharge/Path")
 entries = 1
 variable_names = Array[String](["t"])
@@ -139,7 +139,7 @@ offset_bottom = -16.0
 [node name="LineEdit" parent="FunctionInput2/Control" index="0"]
 text = "1"
 
-[node name="FunctionInputUpdater" parent="." index="9" instance=ExtResource("9_e60ko")]
+[node name="FunctionInputUpdater" parent="." index="9" unique_id=259260526 instance=ExtResource("9_e60ko")]
 visible = false
 node_paths_with_script_instance = Array[NodePath]([NodePath("../Charges/PathCharge/Path"), NodePath("..")])
 node_paths_of_function_inputs = Array[NodePath]([NodePath("../FunctionInput"), NodePath("../FunctionInput2"), NodePath("../ParametricRangeInput")])

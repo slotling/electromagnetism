@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://4tag6ti1sfhp"]
+[gd_scene format=3 uid="uid://4tag6ti1sfhp"]
 
 [ext_resource type="Script" uid="uid://baxxj1qjw6rx1" path="res://Worlds/1_vector_fields/1_1_fields.gd" id="1_l7lvn"]
 [ext_resource type="Script" uid="uid://b38abs6n85w0l" path="res://Resources/Configs/WorldConfig.gd" id="2_nndrr"]
@@ -23,10 +23,10 @@ use_colors = true
 use_custom_data = true
 mesh = ExtResource("4_jwodo")
 
-[node name="1_1_fields" type="Node3D"]
+[node name="1_1_fields" type="Node3D" unique_id=2060727063]
 script = ExtResource("1_l7lvn")
 config = SubResource("Resource_nndrr")
 FieldScript = ExtResource("4_roeds")
 
-[node name="MM" type="MultiMeshInstance3D" parent="."]
+[node name="MM" type="MultiMeshInstance3D" parent="." unique_id=1222859881]
 multimesh = SubResource("MultiMesh_xxy1g")

@@ -2,7 +2,9 @@ extends Node3D
 class_name ChargeDisplay
 
 @export var always_update = false
-@export var charge_magnitude:float = 1 # in terms of epsilon_0, the permittivity of free space
+@export var charge_magnitude:float = 1 
+# in terms of epsilon_0, the permittivity of free space
+# if magnetic field, it is the magnitude of current in terms of mu_0, the permeability of free space
 
 var id = null
 

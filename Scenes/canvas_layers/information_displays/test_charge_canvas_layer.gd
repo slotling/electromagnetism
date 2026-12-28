@@ -7,6 +7,8 @@ func _ready() -> void:
 
 var electric_field = Vector3.ZERO
 
+@export var unit = "N/C"
+
 func _process(delta: float) -> void:
 	if get_node(testCharge).is_updated():
 		update()
@@ -20,7 +22,8 @@ func update():
 	$Label.text += G.format_number(electric_field.y, 3)
 	$Label.text += "[/color] , [color='#00FFFF']"
 	$Label.text += G.format_number(electric_field.z, 3)
-	$Label.text += "[/color] > N/C"
+	$Label.text += "[/color] > "
+	$Label.text += unit
 	#$CanvasLayer/Label.text += "\nDebug in-game position: <"
 	#$CanvasLayer/Label.text += str(int($TestCharge/PointCharge.global_position.x))
 	#$CanvasLayer/Label.text += " , "
